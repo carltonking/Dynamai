@@ -395,8 +395,20 @@ struct ScratchpadStore {
         var next = document
         next.pads.append(pad)
         next.selectedID = pad.id
+        rememberBaseline(pad)
         persistWorkspace(next)
         return next
+    }
+
+    /// A tab added after loading starts from the text it was created or read
+    /// with. Without it, its first save had nothing to compare the file with:
+    /// an untouched note iCloud rewrote got the old text written back over
+    /// it, and typing silently overwrote a change Obsidian made meanwhile.
+    private mutating func rememberBaseline(_ pad: ScratchpadPad) {
+        guard var saved = lastSavedDocument else { return }
+        saved.pads.removeAll { $0.path == pad.path }
+        saved.pads.append(pad)
+        lastSavedDocument = saved
     }
 
     /// Opens a note the vault already holds. Anything outside the vault or
@@ -418,6 +430,7 @@ struct ScratchpadStore {
         var next = document
         next.pads.append(pad)
         next.selectedID = pad.id
+        rememberBaseline(pad)
         persistWorkspace(next)
         return next
     }
@@ -438,8 +451,16 @@ struct ScratchpadStore {
               (try? FileManager.default.moveItem(at: source, to: target)) != nil,
               let path = ScratchpadVaultSupport.relativePath(of: target, in: vaultURL) else { return nil }
         var next = document
+        let oldPath = next.pads[index].path
         next.pads[index].name = stem
         next.pads[index].path = path
+        // The baseline follows the file, or the renamed note would lose its
+        // guard against Obsidian's changes.
+        if var saved = lastSavedDocument, let kept = saved.pads.firstIndex(where: { $0.path == oldPath }) {
+            saved.pads[kept].path = path
+            saved.pads[kept].name = stem
+            lastSavedDocument = saved
+        }
         persistWorkspace(next)
         return next
     }

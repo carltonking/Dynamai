@@ -226,6 +226,21 @@ enum ScratchpadStoreContractTests {
         }
 
         fixture { vault, _, store in
+            let loaded = try store.load()
+            guard let renamed = store.renameNote(loaded.pads[0].id, to: "Groceries", in: loaded) else {
+                suite.expect(false, "the note is renamed")
+                return
+            }
+            let url = vault.appendingPathComponent(renamed.pads[0].path)
+            try "From Obsidian".write(to: url, atomically: true, encoding: .utf8)
+            var edited = renamed
+            edited.pads[0].text = "Typed here"
+            suite.expect(!store.save(edited)
+                    && (try? String(contentsOf: url, encoding: .utf8)) == "From Obsidian",
+                   "a renamed note still refuses to overwrite what Obsidian changed meanwhile")
+        }
+
+        fixture { vault, _, store in
             let todoURL = vault.appendingPathComponent("Todo.md")
             try "- [ ] milk".write(to: todoURL, atomically: true, encoding: .utf8)
             let loaded = try store.load()
