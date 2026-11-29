@@ -425,7 +425,7 @@ extension NotchHermesChatStrings {
         numberHint: "Le numéro auquel vous écrivez à Hermes (sa ligne Photon). Avec lui, cette page est votre fil iMessage avec Hermes ; laissez-le vide pour parler à Hermes sur ce Mac. Il reste sur ce Mac et n’est pas inclus dans les sauvegardes des réglages.",
         recentChats: "Conversations récentes",
         messagesToolMissingFormat: "Rien ne s’exécute à « %1$@ ». Écrire à Hermes depuis l’île nécessite l’outil imsg pour lire et envoyer vos iMessages.",
-        modelSwitchFailedFormat: "Hermes a gardé son modèle : %1$@"
+        modelSwitchFailedFormat: "Hermes a gardé son modèle : %1$@"
     )
 
     static let it = NotchHermesChatStrings(
