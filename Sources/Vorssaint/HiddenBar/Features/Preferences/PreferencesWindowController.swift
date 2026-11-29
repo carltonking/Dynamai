@@ -89,6 +89,7 @@ class PreferencesWindowController: NSWindowController {
     let tabs: [SettingsTab]
     private(set) var selectedTab: SettingsTab = .general
     private var panes: [SettingsTab: NSViewController] = [:]
+    private var positionOnlyObserver: NSObjectProtocol?
     /// Text-only tabs centered at the top, level with the traffic lights, like
     /// the old "General | About" pill. No toolbar, so no glass platters.
     let tabControl = NSSegmentedControl()
@@ -148,6 +149,13 @@ class PreferencesWindowController: NSWindowController {
         window.contentView = root
         select(.general, animate: false)
         window.center()
+        // The Icons tab is built when first shown; the rule flipping makes the
+        // next visit build it again, as the list or as the notice.
+        positionOnlyObserver = NotificationCenter.default.addObserver(forName: .positionOnlyHidingChanged,
+                                                                      object: nil, queue: .main) { [weak self] _ in
+            guard let self, self.selectedTab != .menuBarApps else { return }
+            self.panes.removeValue(forKey: .menuBarApps)
+        }
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
@@ -157,7 +165,10 @@ class PreferencesWindowController: NSWindowController {
         let pane: NSViewController
         switch tab {
         case .general: pane = PreferencesViewController(context: context)
-        case .menuBarApps: pane = MenuBarAppsPane.makeViewController?() ?? NSViewController(nibName: nil, bundle: nil)
+        case .menuBarApps:
+            // While position alone decides, the choices wait, untouched.
+            pane = Preferences.positionOnlyHiding ? PositionOnlyNoticePane()
+                : MenuBarAppsPane.makeViewController?() ?? NSViewController(nibName: nil, bundle: nil)
         case .appearance: pane = AppearanceSettingsViewController(context: context)
         case .advanced: pane = AdvancedSettingsViewController(context: context)
         case .about: pane = AboutViewController(context: context)
@@ -266,4 +277,27 @@ class PreferencesWindowController: NSWindowController {
 /// A view whose origin is at the top left, so a scrolled pane starts at its top.
 class TopLeftPaneContent: NSView {
     override var isFlipped: Bool { true }
+}
+
+
+/// The Icons tab while "Hide everything left of the arrow" is on: what decides
+/// instead, and that the choices there come back.
+final class PositionOnlyNoticePane: NSViewController {
+    override func loadView() {
+        let label = NSTextField(wrappingLabelWithString:
+            "Icons are placed by position while “Hide everything left of the arrow” is on in Advanced. Your choices here come back when it is off.".localized)
+        label.textColor = .secondaryLabelColor
+        label.translatesAutoresizingMaskIntoConstraints = false
+        let container = NSView()
+        container.addSubview(label)
+        NSLayoutConstraint.activate([
+            label.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 24),
+            label.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -24),
+            label.topAnchor.constraint(equalTo: container.topAnchor, constant: 24),
+            label.bottomAnchor.constraint(lessThanOrEqualTo: container.bottomAnchor, constant: -24),
+            container.widthAnchor.constraint(greaterThanOrEqualToConstant: 420),
+            container.heightAnchor.constraint(greaterThanOrEqualToConstant: 120),
+        ])
+        view = container
+    }
 }

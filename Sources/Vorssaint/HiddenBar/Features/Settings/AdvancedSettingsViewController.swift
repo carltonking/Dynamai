@@ -58,9 +58,19 @@ final class AdvancedSettingsViewController: SettingsPaneController {
             rows.append(row)
             onRefresh { [weak self] in self?.refreshMacOSAlsoHides() }
 
+            let positionOnly = boundSwitch(UserDefaults.Key.positionOnlyHiding,
+                                           read: { Preferences.positionOnlyHiding },
+                                           write: { Preferences.positionOnlyHiding = $0 })
+            rows.append(SettingsForm.row("Hide everything left of the arrow".localized,
+                                         caption: "Every icon left of the arrow hides and every icon right of it shows. Your choices in Icons are kept and come back when this is off. Applies at the next collapse.".localized,
+                                         control: positionOnly))
+
             let pinned = boundSwitch(UserDefaults.Key.pinnedSectionsEnabled,
-                                     read: { Preferences.pinnedSectionsEnabled },
+                                     read: { Preferences.pinnedSectionsChoice },
                                      write: { Preferences.pinnedSectionsEnabled = $0 })
+            // Set aside, not changed, while position alone decides.
+            pinned.isEnabled = !Preferences.positionOnlyHiding
+            onRefresh { [weak pinned] in pinned?.isEnabled = !Preferences.positionOnlyHiding }
             rows.append(SettingsForm.row("Pinned sections (beta)".localized,
                                          caption: "Keeps each app in the section you pick in Icons, also after it restarts. Applies at the next collapse.".localized,
                                          control: pinned))

@@ -29,6 +29,7 @@ extension UserDefaults {
         static let pauseHidingForUnkeepableItems = "pauseHidingForUnkeepableItems"
         static let showWholeBarWhenCaptureStarts = "showWholeBarWhenCaptureStarts"
         static let pinnedSectionsEnabled = "pinnedSectionsEnabled"
+        static let positionOnlyHiding = "positionOnlyHiding"
         static let newAppDefaultSection = "newAppDefaultSection"
         static let presentationAutoMirrorEnabled = "presentationAutoMirrorEnabled"
         static let presentationSensitiveApps = "presentationSensitiveApps"

@@ -304,13 +304,37 @@ enum Preferences {
 
     // macOS 27, direct build: the section table decides where each app goes
     // (beta). On by default; off is v1.11.2's position-based sections.
+    // While "Hide everything left of the arrow" is on, position alone decides
+    // and the table is set aside, never erased: its switch keeps its own value
+    // (`pinnedSectionsChoice`), so turning the rule off brings every choice back.
     static var pinnedSectionsEnabled: Bool {
         get {
-            AppDefaults.store.object(forKey: UserDefaults.Key.pinnedSectionsEnabled) as? Bool ?? true
+            !positionOnlyHiding && pinnedSectionsChoice
         }
 
         set {
             AppDefaults.store.set(newValue, forKey: UserDefaults.Key.pinnedSectionsEnabled)
+            NotificationCenter.default.post(Notification(name: .prefsChanged))
+        }
+    }
+
+    /// The Pinned sections switch as the user left it, whatever the rule says.
+    static var pinnedSectionsChoice: Bool {
+        AppDefaults.store.object(forKey: UserDefaults.Key.pinnedSectionsEnabled) as? Bool ?? true
+    }
+
+    // macOS 27, direct build: every icon left of the arrow hides and every icon
+    // right of it shows, with no per-app choices. Off by default.
+    static var positionOnlyHiding: Bool {
+        get {
+            AppDefaults.store.bool(forKey: UserDefaults.Key.positionOnlyHiding)
+        }
+
+        set {
+            AppDefaults.store.set(newValue, forKey: UserDefaults.Key.positionOnlyHiding)
+            NotificationCenter.default.post(Notification(name: .positionOnlyHidingChanged))
+            // The palette's list and a collapsed bar read the sections again.
+            NotificationCenter.default.post(Notification(name: .pinnedSectionsChanged))
             NotificationCenter.default.post(Notification(name: .prefsChanged))
         }
     }

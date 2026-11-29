@@ -1,0 +1,8 @@
+/* Hidden Bar settings in Dynamai. */
+
+/* Hide everything left of the arrow, Advanced */
+"Hide everything left of the arrow" = "Skryť všetko naľavo od šípky";
+"Every icon left of the arrow hides and every icon right of it shows. Your choices in Icons are kept and come back when this is off. Applies at the next collapse." = "Každá ikona naľavo od šípky sa skryje a každá napravo zostane viditeľná. Voľby v Ikonách zostanú uložené a vrátia sa, keď je toto vypnuté. Platí od ďalšieho zbalenia.";
+
+/* Icons tab while the position-only rule is on */
+"Icons are placed by position while “Hide everything left of the arrow” is on in Advanced. Your choices here come back when it is off." = "Kým je v Rozšírených zapnuté „Skryť všetko naľavo od šípky“, ikony sa umiestňujú podľa polohy. Voľby tu sa vrátia, keď je vypnuté.";

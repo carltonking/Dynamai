@@ -305,3 +305,10 @@ Zum Anzeigen der permanent ausgeblendeten Symbole:
 "macOS 27: get the working version..." = "macOS 27: Funktionierende Version laden...";
 "Or install it with Homebrew:" = "Oder installiere sie mit Homebrew:";
 "Quit this App Store version and move it to the Trash first. Homebrew does not install over it." = "Beende zuerst diese App-Store-Version und lege sie in den Papierkorb. Homebrew installiert nicht darüber.";
+
+/* Hide everything left of the arrow, Advanced */
+"Hide everything left of the arrow" = "Alles links vom Pfeil ausblenden";
+"Every icon left of the arrow hides and every icon right of it shows. Your choices in Icons are kept and come back when this is off. Applies at the next collapse." = "Alle Symbole links vom Pfeil werden ausgeblendet, alle rechts davon bleiben sichtbar. Deine Auswahl unter Symbole bleibt erhalten und gilt wieder, wenn dies aus ist. Gilt ab dem nächsten Einklappen.";
+
+/* Icons tab while the position-only rule is on */
+"Icons are placed by position while “Hide everything left of the arrow” is on in Advanced. Your choices here come back when it is off." = "Symbole werden nach ihrer Position platziert, solange „Alles links vom Pfeil ausblenden“ unter Erweitert an ist. Deine Auswahl hier gilt wieder, wenn es aus ist.";

@@ -304,3 +304,10 @@
 "macOS 27: get the working version..." = "macOS 27: 動作するバージョンを入手...";
 "Or install it with Homebrew:" = "または Homebrew でインストール:";
 "Quit this App Store version and move it to the Trash first. Homebrew does not install over it." = "先にこの App Store 版を終了し、ゴミ箱に入れてください。Homebrew では上書きインストールできません。";
+
+/* Hide everything left of the arrow, Advanced */
+"Hide everything left of the arrow" = "矢印より左をすべて隠す";
+"Every icon left of the arrow hides and every icon right of it shows. Your choices in Icons are kept and come back when this is off. Applies at the next collapse." = "矢印の左側のアイコンはすべて隠れ、右側のアイコンは表示されます。「アイコン」での選択は保持され、オフにすると元に戻ります。次に折りたたんだときから適用されます。";
+
+/* Icons tab while the position-only rule is on */
+"Icons are placed by position while “Hide everything left of the arrow” is on in Advanced. Your choices here come back when it is off." = "「詳細」で「矢印より左をすべて隠す」がオンの間、アイコンは位置で配置されます。ここでの選択はオフにすると元に戻ります。";

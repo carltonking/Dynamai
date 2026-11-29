@@ -305,3 +305,10 @@
 "macOS 27: get the working version..." = "macOS 27: отримати робочу версію...";
 "Or install it with Homebrew:" = "Або встановіть через Homebrew:";
 "Quit this App Store version and move it to the Trash first. Homebrew does not install over it." = "Спершу вийдіть із цієї версії з App Store і перемістіть її до Смітника. Homebrew не встановлюється поверх неї.";
+
+/* Hide everything left of the arrow, Advanced */
+"Hide everything left of the arrow" = "Ховати все ліворуч від стрілки";
+"Every icon left of the arrow hides and every icon right of it shows. Your choices in Icons are kept and come back when this is off. Applies at the next collapse." = "Усі значки ліворуч від стрілки ховаються, а всі праворуч лишаються видимими. Вибір у розділі «Значки» зберігається й повернеться, коли цей параметр вимкнено. Діє з наступного згортання.";
+
+/* Icons tab while the position-only rule is on */
+"Icons are placed by position while “Hide everything left of the arrow” is on in Advanced. Your choices here come back when it is off." = "Поки в розділі «Додатково» увімкнено «Ховати все ліворуч від стрілки», значки розміщуються за своїм положенням. Вибір тут повернеться, коли параметр вимкнено.";

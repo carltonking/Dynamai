@@ -307,3 +307,10 @@
 "macOS 27: get the working version..." = "macOS 27：获取可用版本...";
 "Or install it with Homebrew:" = "或使用 Homebrew 安装：";
 "Quit this App Store version and move it to the Trash first. Homebrew does not install over it." = "请先退出此 App Store 版并将其移到废纸篓。Homebrew 不能覆盖安装。";
+
+/* Hide everything left of the arrow, Advanced */
+"Hide everything left of the arrow" = "隐藏箭头左侧的全部内容";
+"Every icon left of the arrow hides and every icon right of it shows. Your choices in Icons are kept and come back when this is off. Applies at the next collapse." = "箭头左侧的图标全部隐藏，右侧的图标保持显示。你在“图标”中的选择会保留，关闭此项后恢复。下次折叠时生效。";
+
+/* Icons tab while the position-only rule is on */
+"Icons are placed by position while “Hide everything left of the arrow” is on in Advanced. Your choices here come back when it is off." = "在“高级”中打开“隐藏箭头左侧的全部内容”时，图标按位置放置。关闭后，这里的选择会恢复。";

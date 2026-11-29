@@ -1,0 +1,8 @@
+/* Hidden Bar settings in Dynamai. */
+
+/* Hide everything left of the arrow, Advanced */
+"Hide everything left of the arrow" = "Ocultar todo lo que esté a la izquierda de la flecha";
+"Every icon left of the arrow hides and every icon right of it shows. Your choices in Icons are kept and come back when this is off. Applies at the next collapse." = "Todos los iconos a la izquierda de la flecha se ocultan y los de la derecha se muestran. Tus elecciones en Iconos se conservan y vuelven al desactivarlo. Se aplica al volver a contraer.";
+
+/* Icons tab while the position-only rule is on */
+"Icons are placed by position while “Hide everything left of the arrow” is on in Advanced. Your choices here come back when it is off." = "Los iconos se colocan según su posición mientras «Ocultar todo lo que esté a la izquierda de la flecha» está activado en Avanzado. Tus elecciones aquí vuelven al desactivarlo.";

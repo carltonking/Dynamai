@@ -15,6 +15,7 @@ enum HiddenBarTests {
 
     static func run(_ suite: TestSuite) {
         speed(suite)
+        positionOnly(suite)
     }
 
     /// Hiding answers at once: the slow read of every app's icons happens
@@ -31,5 +32,40 @@ enum HiddenBarTests {
         suite.expect(controller.contains("if isToggle && wantsFullBar {return}")
                      && controller.contains("if userInitiated, let button = btnExpandCollapse.button {\n            button.image = collapsedArrowImage"),
                      "a click is never dropped, and the arrow answers it at once")
+    }
+
+    /// "Hide everything left of the arrow": off by default; while on, position
+    /// alone decides and the per-app choices wait, untouched, to come back.
+    static func positionOnly(_ suite: TestSuite) {
+        let preferences = source("Common/Preferences.swift")
+        let feature = source("HiddenBarFeature.swift")
+        let advanced = source("Features/Settings/AdvancedSettingsViewController.swift")
+        let window = source("Features/Preferences/PreferencesWindowController.swift")
+        let catalog = source("Features/StatusBar/Layout/MenuBarItemCatalog.swift")
+        suite.expect(feature.contains("UserDefaults.Key.positionOnlyHiding: false"),
+                     "the rule is off by default, so per-app choices work as before")
+        suite.expect(preferences.contains("!positionOnlyHiding && pinnedSectionsChoice"),
+                     "while the rule is on, the per-app table does not decide")
+        let setter = preferences.components(separatedBy: "static var positionOnlyHiding: Bool {").last ?? ""
+        let setterBody = setter.components(separatedBy: "// macOS 27, direct build: what happens").first ?? ""
+        suite.expect(!setterBody.contains("removeObject") && !setterBody.contains("pinnedSections.sections"),
+                     "turning the rule on never erases the per-app choices, so turning it off restores them")
+        suite.expect(advanced.contains("read: { Preferences.pinnedSectionsChoice }")
+                     && advanced.contains("pinned?.isEnabled = !Preferences.positionOnlyHiding"),
+                     "the Pinned sections switch keeps its own value and waits, greyed, while the rule is on")
+        suite.expect(window.contains("Preferences.positionOnlyHiding ? PositionOnlyNoticePane()")
+                     && window.contains("forName: .positionOnlyHidingChanged"),
+                     "the Icons tab says what decides instead of offering choices that would not apply")
+        suite.expect(catalog.contains("Preferences.pinnedSectionsEnabled ? UserDefaultsPinnedSections().sections : [:]"),
+                     "the palette's list follows position while the rule is on")
+        let keys = ["Hide everything left of the arrow",
+                    "Every icon left of the arrow hides and every icon right of it shows. Your choices in Icons are kept and come back when this is off. Applies at the next collapse.",
+                    "Icons are placed by position while “Hide everything left of the arrow” is on in Advanced. Your choices here come back when it is off."]
+        let languages = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "ru", "sk", "tr", "uk", "zh-HK", "zh-Hans", "zh-TW"]
+        let missing = languages.filter { language in
+            let table = (try? String(contentsOfFile: "Resources/\(language).lproj/HiddenBar.strings", encoding: .utf8)) ?? ""
+            return !keys.allSatisfy { table.contains("\"\($0)\" = ") }
+        }
+        suite.expect(missing.isEmpty, "the rule's words are in every language (\(missing.joined(separator: ", ")))")
     }
 }

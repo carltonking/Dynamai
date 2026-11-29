@@ -1,0 +1,8 @@
+/* Hidden Bar settings in Dynamai. */
+
+/* Hide everything left of the arrow, Advanced */
+"Hide everything left of the arrow" = "화살표 왼쪽은 모두 숨기기";
+"Every icon left of the arrow hides and every icon right of it shows. Your choices in Icons are kept and come back when this is off. Applies at the next collapse." = "화살표 왼쪽의 아이콘은 모두 숨겨지고 오른쪽의 아이콘은 표시됩니다. 아이콘에서 고른 설정은 그대로 남아 있다가 이 옵션을 끄면 돌아옵니다. 다음에 접을 때부터 적용됩니다.";
+
+/* Icons tab while the position-only rule is on */
+"Icons are placed by position while “Hide everything left of the arrow” is on in Advanced. Your choices here come back when it is off." = "고급에서 ‘화살표 왼쪽은 모두 숨기기’가 켜져 있는 동안 아이콘은 위치에 따라 배치됩니다. 여기서 고른 설정은 끄면 돌아옵니다.";

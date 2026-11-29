@@ -1,0 +1,8 @@
+/* Hidden Bar settings in Dynamai. */
+
+/* Hide everything left of the arrow, Advanced */
+"Hide everything left of the arrow" = "Скрывать всё слева от стрелки";
+"Every icon left of the arrow hides and every icon right of it shows. Your choices in Icons are kept and come back when this is off. Applies at the next collapse." = "Все значки слева от стрелки скрываются, а все справа остаются видны. Выбор в разделе «Значки» сохраняется и вернётся, когда этот параметр выключен. Применяется при следующем сворачивании.";
+
+/* Icons tab while the position-only rule is on */
+"Icons are placed by position while “Hide everything left of the arrow” is on in Advanced. Your choices here come back when it is off." = "Пока в разделе «Дополнительно» включено «Скрывать всё слева от стрелки», значки располагаются по своему положению. Выбор здесь вернётся, когда параметр выключен.";

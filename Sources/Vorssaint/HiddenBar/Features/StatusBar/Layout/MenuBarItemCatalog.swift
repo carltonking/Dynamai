@@ -94,7 +94,10 @@ final class MenuBarItemCatalog {
     init(defaults: UserDefaults = AppDefaults.store,
          center: NotificationCenter = .default,
          resolver: MenuBarAppResolving = WorkspaceAppResolver(),
-         pinnedTable: @escaping () -> [String: MenuBarSection] = { UserDefaultsPinnedSections().sections },
+         pinnedTable: @escaping () -> [String: MenuBarSection] = {
+             // Position alone decides while the rule is on; the table waits.
+             Preferences.pinnedSectionsEnabled ? UserDefaultsPinnedSections().sections : [:]
+         },
          now: @escaping () -> Date = Date.init) {
         self.defaults = defaults
         self.center = center

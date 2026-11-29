@@ -74,6 +74,7 @@ final class HiddenBarFeature {
         UserDefaults.Key.arrowStyle: ArrowStyle.default.rawValue,
         UserDefaults.Key.showWholeBarWhenCaptureStarts: true,
         UserDefaults.Key.pinnedSectionsEnabled: true,
+        UserDefaults.Key.positionOnlyHiding: false,
     ]
 
     private static let hotKeyNames = [UserDefaults.Key.globalKey, UserDefaults.Key.findHiddenIconShortcut,
