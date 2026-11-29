@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+
+# Dynamai has no public troubleshooting or security pages yet; the links the
+# fork came with pointed at the upstream project.
+contact_links: []
