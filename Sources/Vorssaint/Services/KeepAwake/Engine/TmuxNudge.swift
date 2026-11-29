@@ -25,7 +25,9 @@ import Foundation
 /// enabled the whole line is submitted. That is why Enter is off by default
 /// and why the mark should go on a dedicated pane.
 struct TmuxNudge: Sendable {
-    static let candidates = ["/opt/homebrew/bin/tmux", "/usr/local/bin/tmux", "/usr/bin/tmux"]
+    // Where Homebrew puts it. macOS ships no tmux, and /usr/bin is sealed by
+    // System Integrity Protection, so nothing can install one there.
+    static let candidates = ["/opt/homebrew/bin/tmux", "/usr/local/bin/tmux"]
 
     /// `display-message -p -F` format the live runner reads before sending.
     static let paneStateFormat = "#{pane_id} #{pane_dead} #{pane_in_mode} #{pane_input_off}"
