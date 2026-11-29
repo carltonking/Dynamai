@@ -134,6 +134,7 @@ struct MetricsTests {
                 NotchVertusHubTests.run(suite)
             }),
             ("features", {
+                HiddenBarTests.run(suite)
                 FeatureCatalogTests.run(suite)
                 MenuPanelSectionGateContract.run(suite)
             }),

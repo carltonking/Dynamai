@@ -440,8 +440,10 @@ class StatusBarController: MenuBarItemProvider {
     }
     
     func expandCollapseIfNeeded(fullBarOnce: Bool = false) {
-        //prevented rapid click cause icon show many in Dock
-        if isToggle {return}
+        // A second click is never dropped: toggling is instant. The guard only
+        // stays for the full-bar option, whose Dock icon a burst of activation
+        // policy changes can duplicate.
+        if isToggle && wantsFullBar {return}
         isToggle = true
         if fullBarOnce && isCollapsed { fullBarThisExpansion = true }
         menuBarEngine.userChangedBar()
@@ -473,6 +475,11 @@ class StatusBarController: MenuBarItemProvider {
             hideSeparators()
         }
 
+        // The arrow answers the click at once; a collapse that fails puts the
+        // expanded arrow back (didFailToCollapseMenuBar).
+        if userInitiated, let button = btnExpandCollapse.button {
+            button.image = collapsedArrowImage
+        }
         menuBarEngine.collapse { [weak self] result in
             guard let self = self else { return }
             switch result {

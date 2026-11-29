@@ -290,7 +290,7 @@ final class NativeVisibilityEngine: MenuBarEngine {
         }
         state = .calibrating
         startCollapseTimeout(completion)
-        withLayout { [weak self] layout in
+        layoutForCollapse { [weak self] layout in
             guard let self = self else { return }
             guard let layout = layout else {
                 // The strict presentation list needs no layout.
@@ -340,6 +340,62 @@ final class NativeVisibilityEngine: MenuBarEngine {
     func expand() {
         state = .expanded
         applyExpandedPresentation()
+        prefetchLayout()
+    }
+
+    // MARK: Instant collapse
+    //
+    // Reading the sections walks every app's menu-bar items over Accessibility
+    // and takes about a second. That read moves here, to while the bar shows,
+    // so a collapse can hide at once with what it found. Any change it cannot
+    // vouch for falls back to reading again: the arrow moved (an icon was
+    // dragged across it, or one appeared or went on its side), apps started or
+    // quit, or the displays changed.
+    private struct PrefetchedLayout {
+        let layout: MenuBarLayout
+        let arrow: CGRect
+        let running: Set<String>
+        let displays: [MenuBarDisplay]
+        /// Whether the per-app section table decided it: a switch flipped
+        /// while the bar showed makes the reading another rule's.
+        let pins: Bool
+    }
+    private var prefetched: PrefetchedLayout?
+    private var prefetchWork: DispatchWorkItem?
+    /// After the bar has reflowed from the expand, when frames are real again.
+    var schedulePrefetch: (DispatchWorkItem) -> Void = {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6, execute: $0)
+    }
+
+    private func prefetchLayout() {
+        prefetchWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            guard let self = self, self.state == .expanded, self.assertion == nil, self.inventory.isAuthorized,
+                  let toggle = self.items?.toggleItem, let arrow = self.itemFrame(toggle) else { return }
+            let running = self.runningBundleIdentifiers(), displays = self.displays()
+            self.withLayout { [weak self] layout in
+                guard let self = self, let layout = layout, self.state == .expanded else { return }
+                self.prefetched = PrefetchedLayout(layout: layout, arrow: arrow, running: running, displays: displays,
+                                                   pins: self.pinsSections())
+            }
+        }
+        prefetchWork = work
+        schedulePrefetch(work)
+    }
+
+    // The sections for a collapse: the reading taken while the bar showed when
+    // nothing it depends on changed since, else a fresh one.
+    private func layoutForCollapse(_ body: @escaping (MenuBarLayout?) -> Void) {
+        let cached = prefetched
+        prefetched = nil
+        prefetchWork?.cancel()
+        if let cached = cached, assertion == nil, let toggle = items?.toggleItem,
+           itemFrame(toggle) == cached.arrow, runningBundleIdentifiers() == cached.running,
+           displays() == cached.displays, pinsSections() == cached.pins {
+            layout = cached.layout
+            return body(cached.layout)
+        }
+        withLayout(body)
     }
 
     func updateAlwaysHiddenSection(enabled: Bool, separatorHidden: Bool) {
