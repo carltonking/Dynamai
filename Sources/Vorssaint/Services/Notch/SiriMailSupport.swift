@@ -42,8 +42,10 @@ enum SiriMailSupport {
     """
 
     /// argv: days, unread only ("1"/"0").
-    static let listScript = header + """
-
+    // One literal per script, the shared parts interpolated, so each
+    // tell and repeat visibly closes in the text that opens it.
+    static let listScript = """
+    \(header)
     	set cutoff to (current date) - ((item 1 of argv) as integer) * days
     	set onlyUnread to (item 2 of argv) is "1"
     	tell application "Mail"
@@ -52,21 +54,19 @@ enum SiriMailSupport {
     		else
     			set found to (messages of inbox whose date received > cutoff)
     		end if
-    """ + "\n" + describe + """
-
+    \(describe)
     	end tell
     end run
     """
 
     /// argv: words, days. Subject or sender containing the words.
-    static let searchScript = header + """
-
+    static let searchScript = """
+    \(header)
     	set wanted to item 1 of argv
     	set cutoff to (current date) - ((item 2 of argv) as integer) * days
     	tell application "Mail"
     		set found to (messages of inbox whose date received > cutoff and (subject contains wanted or sender contains wanted))
-    """ + "\n" + describe + """
-
+    \(describe)
     	end tell
     end run
     """
