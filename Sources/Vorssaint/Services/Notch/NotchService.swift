@@ -1348,6 +1348,15 @@ final class NotchService: ObservableObject {
         show(reminder)
     }
 
+    /// A page from its own shortcut, global or inside the island: the island
+    /// opens on it, or closes when that page is already what it shows. One
+    /// function for both, so they can never disagree.
+    func showPage(_ module: NotchModule, toggle: Bool) {
+        if toggle, expanded, selected == module, selectedMetric == nil,
+           !showingAppPanel, !showingSections, !showingCommandBar { collapseFromShortcut(); return }
+        select(module)
+    }
+
     /// Opens the calculator from its shortcut; a second press closes it.
     func showCalculator(toggle: Bool = false) {
         if toggle, expanded, selected == .calculator, selectedMetric == nil,
@@ -4100,7 +4109,9 @@ final class NotchService: ObservableObject {
                 }
                 if modifiers == [.command, .option],
                    let module = NotchSupport.moduleShortcut(event.charactersIgnoringModifiers ?? "", modules: self.modules) {
-                    self.select(module)
+                    // As the global shortcuts do: a page's own key opens it,
+                    // and on that page closes the island.
+                    self.showPage(module, toggle: true)
                     return nil
                 }
                 if event.keyCode == 48, modifiers == .control || modifiers == [.control, .shift],

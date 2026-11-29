@@ -98,6 +98,9 @@ enum NotchKeyMonitorTests {
             NotchKeyMonitorTests.actions.append(editing ? "editSections" : "doneEditingSections")
         }
         func select(_ module: NotchModule) { selected = module }
+        func showPage(_ module: NotchModule, toggle: Bool) {
+            if toggle, selected == module { NotchKeyMonitorTests.actions.append("collapse") } else { selected = module }
+        }
         func handleSectionKey(_ event: NSEvent) -> Bool { false }
         func handleScratchpadKey(_ event: NSEvent) -> Bool { false }
         func handleClipboardPasteKey(_ event: NSEvent) -> Bool { false }
@@ -188,6 +191,18 @@ enum NotchKeyMonitorTests {
                      "while customizing, Command and a number open nothing")
         service.editingSections = false
         service.showingSections = false
+        // A page's own Option-Command key opens it, and on that page closes
+        // the island, through the same call as its global shortcut.
+        let capturesKey = NotchSectionCustomization.shortcutKey(for: .captures, keys: NotchSectionCustomization.keys())
+        let capturesPress = NSEvent(window: service.panel, keyCode: 1, modifierFlags: [.command, .option],
+                                    charactersIgnoringModifiers: capturesKey)
+        service.selected = .music
+        actions = []
+        suite.expect(NSEvent.handler?(capturesPress) == nil && service.selected == .captures && actions.isEmpty,
+                     "a page's Option-Command key opens that page")
+        suite.expect(NSEvent.handler?(capturesPress) == nil && actions == ["collapse"],
+                     "the same key on that page closes the island")
+        service.selected = .controls
         // The Command Bar inside the island reads its own keys: Escape steps
         // back through its search, and Command-K is its actions, not the gallery.
         service.selected = .controls

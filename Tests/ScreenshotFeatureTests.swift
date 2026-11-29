@@ -1067,7 +1067,7 @@ enum ScreenshotFeatureTests {
                 && recentCaptureServiceSource.contains(
                     "hotkey.onPress = { [weak self] in self?.showFromShortcut() }")
                 // The island's Captures page when it has one, else the palette.
-                && recentCaptureServiceSource.contains("NotchService.shared.open(.captures)")
+                && recentCaptureServiceSource.contains("NotchService.shared.showPage(.captures, toggle: true)")
                 && recentCaptureServiceSource.contains("} else {\n            showHistoryWindow()")
                 && featureRuntimeSource.components(separatedBy:
                     "RecentCaptureService.shared.syncWithPreferences()").count == 3,

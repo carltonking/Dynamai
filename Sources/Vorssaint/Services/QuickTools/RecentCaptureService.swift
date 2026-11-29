@@ -60,7 +60,9 @@ final class RecentCaptureService: ObservableObject {
     func showFromShortcut() {
         if AppFeature.notch.isAvailable, NotchSupport.isEnabled(),
            NotchSupport.modules().contains(.captures) {
-            NotchService.shared.open(.captures)
+            // A second press on the Captures page closes the island, as the
+            // page's own key inside the island does.
+            NotchService.shared.showPage(.captures, toggle: true)
         } else {
             showHistoryWindow()
         }
