@@ -10,6 +10,14 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/carltonking/Dynamai/releases/latest/download/Dynamai.dmg"><img src="https://img.shields.io/badge/Download-Dynamai.dmg-black?style=for-the-badge&logo=apple" alt="Download Dynamai.dmg"></a>
+</p>
+
+<p align="center">
+  <sub>Apple Silicon, macOS 14 or later. The first time you open it, macOS asks you to allow it in System Settings → Privacy &amp; Security → <b>Open Anyway</b>. <a href="https://github.com/carltonking/Dynamai/releases/latest">Release notes and install steps</a>.</sub>
+</p>
+
+<p align="center">
   <a href="#set-up-on-a-new-mac">Install</a> ·
   <a href="#everything-it-does">Features</a> ·
   <a href="#private-by-default">Privacy</a> ·
